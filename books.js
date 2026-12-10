@@ -63,6 +63,11 @@ const CHAPTERS = [
     title: 'Двенадцатая глава',
     description: '???',
     file: 'chapter-12.pdf'
+  },
+  {
+    title: 'Тринадцатая глава',
+    description: '???',
+    file: 'chapter-13.pdf'
   }
 ];
 
