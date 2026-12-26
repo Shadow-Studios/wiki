@@ -1,0 +1,367 @@
+/* ============================================================
+   Shadow Studios Wiki — Новогодняя версия
+   Зимняя ночь: глубокая синева, золото свечей, лёд и снег.
+   Подключается ПОСЛЕ theme.css и только перекрывает цвета
+   и добавляет праздничные декорации. Структура сайта не меняется.
+   ============================================================ */
+
+:root {
+  --ny-gold: #f0b64a;
+  --ny-gold-bright: #ffd77a;
+  --ny-gold-deep: #a9761d;
+  --ny-ice: #8fc6ff;
+  --ny-ice-deep: #2c5a94;
+  --ny-red: #e0393f;
+  --ny-snow: #f4f8ff;
+  --ny-night: #060b18;
+  --ny-night-2: #0a1224;
+  --ny-line: rgba(143,198,255,.16);
+}
+
+/* ---------- Зимняя ночь вместо красного мрака ---------- */
+body {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(143,198,255,.13), transparent 30%),
+    radial-gradient(circle at 88% 12%, rgba(240,182,74,.10), transparent 26%),
+    radial-gradient(circle at 50% 110%, rgba(44,90,148,.22), transparent 55%),
+    linear-gradient(180deg, #050912 0%, #0a1122 45%, #060a14 100%);
+}
+
+.page-books,
+.page-home,
+.page-characters {
+  background-color: #070d1a;
+  background-image:
+    radial-gradient(ellipse at 50% -18%, rgba(143,198,255,.16), transparent 48%),
+    radial-gradient(ellipse at 82% 8%, rgba(240,182,74,.08), transparent 34%),
+    linear-gradient(180deg, #070d1a 0%, #0a1226 55%, #060b16 100%);
+}
+
+/* Золотой акцент вместо красного */
+:root { --red: #f0b64a; --red-2: #8a5c12; --red-soft: rgba(240,182,74,.14); }
+.page-books { --red: #f0b64a; --red-bright: #ffd77a; }
+
+body::before {
+  opacity: .07;
+  background-image: radial-gradient(rgba(197,222,255,.6) .45px, transparent .45px);
+}
+
+/* ---------- Шапка ---------- */
+.brand-copy { display: block; }
+.brand-title, .brand-subtitle { display: block; }
+.site-header {
+  background: rgba(8, 14, 30, .78);
+  border-color: var(--ny-line);
+  box-shadow: 0 18px 48px rgba(2, 6, 16, .5), 0 1px 0 rgba(240,182,74,.14) inset;
+}
+.page-books .site-header, .page-home .site-header, .page-characters .site-header {
+  background: rgba(9, 15, 32, .84);
+  border-color: rgba(143,198,255,.18);
+}
+.nav-link:hover { color: var(--ny-gold-bright); }
+.page-books .nav-link.active, .page-home .nav-link.active, .page-characters .nav-link.active {
+  background: #f4f1ee;
+  color: #0d1526;
+  border-color: #f4f1ee;
+  box-shadow: 0 0 18px rgba(240,182,74,.35);
+}
+
+/* Шапочка Деда Мороза на логотипе (там, где есть .brand-mark) */
+.brand { position: relative; }
+.brand:has(.brand-mark)::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: 1px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 25px solid var(--ny-red);
+  transform: rotate(34deg);
+  z-index: 60;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.4));
+}
+.brand:has(.brand-mark)::after {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff, #e8eefc 68%, #c9d6ee);
+  box-shadow: 0 2px 6px rgba(0,0,0,.35);
+  z-index: 61;
+}
+.brand-mark, .page-books .brand-mark, .page-home .brand-mark, .page-characters .brand-mark {
+  background: linear-gradient(150deg, #14203a, #0a1224);
+  border-color: rgba(240,182,74,.4);
+  box-shadow: 0 8px 24px rgba(44,90,148,.4);
+}
+
+/* ---------- Снежные шапки на карточках ---------- */
+.info-card::before,
+.book-card::before,
+.character-card::before,
+.volume-card::before,
+.coming-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background-image: radial-gradient(circle 7px at 9px -1px, rgba(244,248,255,.5) 97%, transparent),
+                    radial-gradient(circle 5px at 24px -2px, rgba(244,248,255,.32) 97%, transparent);
+  background-size: 34px 9px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Золотое свечение вместо красного на карточках */
+.info-card::after, .book-card::after, .character-card::after {
+  background: radial-gradient(circle, rgba(240,182,74,.16), transparent 68%);
+}
+.hero::before, .page-hero::before {
+  background: radial-gradient(circle, rgba(143,198,255,.2), transparent 68%);
+}
+.hero, .page-hero {
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.018)),
+    radial-gradient(circle at 90% 20%, rgba(240,182,74,.12), transparent 27%),
+    radial-gradient(circle at 8% 85%, rgba(44,90,148,.28), transparent 42%);
+}
+
+/* ---------- Кнопки ---------- */
+.button.primary, .btn.primary,
+.page-home .button.primary, .page-characters .btn.primary {
+  background: linear-gradient(135deg, #ffd77a 0%, #f0b64a 55%, #b97f1f 100%);
+  color: #221703;
+  box-shadow: 0 15px 30px rgba(240,182,74,.22);
+}
+.page-books .button.primary { background: var(--ny-gold); color: #221703; box-shadow: none; }
+.page-books .button.primary:hover { background: var(--ny-gold-bright); box-shadow: 0 7px 28px rgba(240,182,74,.25); }
+.book-file a { background: linear-gradient(135deg, #ffd77a, #b97f1f); color: #221703; }
+
+/* ---------- Текстовые акценты ---------- */
+.meta { color: var(--ny-gold); }
+.volume-number, .detail-copy .eyebrow { color: var(--ny-gold); }
+.download-link { color: var(--ny-gold-bright); }
+.page-books .text-link span { color: var(--ny-gold); }
+.text-link:hover, .back-link:hover { color: var(--ny-gold-bright); }
+.page-books .brand-mark { background: #12192b; }
+.hero-panel-line, .page-home .hero-panel-line { background: linear-gradient(90deg, var(--ny-gold), transparent); }
+.character-card:hover, .page-characters .character-card:hover,
+.volume-card:hover, .book-card:hover, .page-home .info-card:hover {
+  border-color: rgba(240,182,74,.55);
+}
+.social-links a, .page-home .social-links a {
+  border-color: rgba(240,182,74,.35);
+  background: rgba(240,182,74,.12);
+}
+.search-wrap:focus-within { border-color: rgba(240,182,74,.4); }
+
+/* Красные точки-индикаторы → золотые свечи */
+.red-dot, .pdf-status-dot {
+  background: var(--ny-gold);
+  box-shadow: 0 0 14px rgba(240,182,74,.7);
+}
+
+/* ---------- Книги: обложки и корешок ---------- */
+.cover-fallback i { background: var(--ny-gold); }
+.cover-fallback::after { background: linear-gradient(130deg, transparent 40%, rgba(240,182,74,.18)); }
+.cover-fallback--two { background: linear-gradient(145deg, #1a2b52, #0c1326 60%, #05080f); }
+.book-spine { background: linear-gradient(90deg, #0a0f1c, #2c4a86, #101828); }
+.coming-card, .book-card--soon {
+  border-color: rgba(240,182,74,.4);
+  background: linear-gradient(100deg, rgba(240,182,74,.10), rgba(255,255,255,.015) 65%);
+}
+.coming-mark { color: var(--ny-gold); text-shadow: 0 0 18px rgba(240,182,74,.6); }
+.coming-line { background: var(--ny-gold); }
+.pdf-empty-icon { border-color: rgba(240,182,74,.45); color: var(--ny-gold); }
+.detail-note { border-left-color: var(--ny-gold); }
+.note-symbol { color: var(--ny-gold); }
+.chapter-link.active { background: rgba(240,182,74,.12); border-color: rgba(240,182,74,.38); }
+.chapter-link.active .chapter-number { color: var(--ny-gold); }
+.sidebar-heading span:last-child { color: var(--ny-gold); }
+
+/* ---------- Плейсхолдер персонажа без изображения ---------- */
+.card-image { background: linear-gradient(160deg, #101a30, #080e1c 60%, #0a1224); }
+.card-image::before {
+  content: '❄';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 3.4rem;
+  color: rgba(143,198,255,.28);
+  text-shadow: 0 0 24px rgba(143,198,255,.25);
+  z-index: 0;
+}
+
+/* ---------- Гирлянда ---------- */
+.ny-garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  z-index: 90;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: 0 6px;
+}
+.ny-garland::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(240,182,74,.5), rgba(143,198,255,.5), rgba(240,182,74,.5), transparent);
+  opacity: .5;
+}
+.ny-garland i {
+  width: 8px;
+  height: 12px;
+  border-radius: 50% 50% 46% 46%;
+  position: relative;
+  animation: ny-blink 1.6s ease-in-out infinite alternate;
+  box-shadow: 0 0 8px 2px currentColor;
+  background: currentColor;
+}
+.ny-garland i::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: #3a3f4a;
+}
+@keyframes ny-blink {
+  from { opacity: .25; box-shadow: 0 0 3px 1px currentColor; }
+  to   { opacity: 1;   box-shadow: 0 0 11px 3px currentColor; }
+}
+
+/* ---------- Снегопад ---------- */
+.ny-snow-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  pointer-events: none;
+}
+
+/* Переключатель снега */
+.ny-snow-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 95;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(240,182,74,.45);
+  background: rgba(9, 15, 32, .88);
+  color: var(--ny-gold-bright);
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 26px rgba(2, 6, 16, .55);
+  transition: transform .25s ease, background .25s ease, opacity .25s ease;
+  padding: 0;
+  line-height: 1;
+}
+.ny-snow-toggle:hover { transform: translateY(-2px); background: rgba(20, 30, 56, .92); }
+.ny-snow-toggle.off { color: rgba(255,255,255,.45); border-color: rgba(255,255,255,.18); }
+
+/* ---------- Новогодний бейдж в герое ---------- */
+.ny-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(240,182,74,.45);
+  background: linear-gradient(120deg, rgba(240,182,74,.14), rgba(143,198,255,.10));
+  color: var(--ny-gold-bright);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  box-shadow: 0 10px 30px rgba(240,182,74,.12);
+  animation: ny-shimmer 3.2s ease-in-out infinite;
+}
+.ny-greeting::before { content: '❄'; font-size: 1rem; animation: ny-spin 9s linear infinite; }
+@keyframes ny-shimmer {
+  0%, 100% { box-shadow: 0 10px 30px rgba(240,182,74,.10); }
+  50%      { box-shadow: 0 10px 38px rgba(240,182,74,.30); }
+}
+@keyframes ny-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Обратный отсчёт ---------- */
+.ny-countdown {
+  grid-column: 1 / -1 !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px 26px !important;
+  border: 1px solid rgba(240,182,74,.4) !important;
+  background:
+    radial-gradient(circle at 88% 40%, rgba(240,182,74,.14), transparent 42%),
+    radial-gradient(circle at 10% 80%, rgba(44,90,148,.3), transparent 50%),
+    linear-gradient(145deg, rgba(255,255,255,.05), rgba(255,255,255,.015)) !important;
+}
+.ny-countdown-title { margin: 0; font-family: 'Unbounded', 'Manrope', sans-serif; font-size: clamp(1.05rem, 2.6vw, 1.6rem); letter-spacing: -.03em; }
+.ny-countdown-title small { display: block; margin-top: 6px; color: var(--muted-2); font-family: 'Manrope', Arial, sans-serif; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+.ny-countdown-cells { display: flex; gap: 10px; flex-wrap: wrap; }
+.ny-count-cell {
+  min-width: 74px;
+  padding: 12px 10px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(143,198,255,.22);
+  background: rgba(8, 14, 30, .6);
+  text-align: center;
+}
+.ny-count-cell strong {
+  display: block;
+  font-family: 'Unbounded', 'Manrope', sans-serif;
+  font-size: 1.5rem;
+  color: var(--ny-gold-bright);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.ny-count-cell span { display: block; margin-top: 5px; color: var(--muted-2); font-size: .62rem; text-transform: uppercase; letter-spacing: .16em; }
+.ny-countdown .ny-tree { font-size: 1.7rem; filter: drop-shadow(0 0 12px rgba(240,182,74,.5)); }
+
+/* ---------- Подвал ---------- */
+.site-footer p::after {
+  content: 'С Новым 2027 годом!';
+  display: block;
+  margin-top: 7px;
+  color: var(--ny-gold);
+  letter-spacing: .1em;
+  font-weight: 700;
+}
+
+/* Мелкие экраны */
+@media (max-width: 620px) {
+  .ny-countdown { flex-direction: column; align-items: flex-start; }
+  .ny-count-cell { flex: 1 1 40%; min-width: 0; }
+  .ny-greeting { width: 100%; justify-content: center; }
+  .ny-snow-toggle { right: 12px; bottom: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-garland i, .ny-greeting, .ny-greeting::before, .ny-garland::before { animation: none !important; }
+}
